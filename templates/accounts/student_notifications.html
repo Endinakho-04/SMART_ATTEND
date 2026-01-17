@@ -1,0 +1,42 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Alerts</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="alert-container">
+        <div class="alert-header">
+            <h1>Attendance Notifications</h1>
+           
+        </div>
+
+        <div class="alert-body">
+            {% for alert in course_alerts %}
+                <div class="alert-card">
+                    <h2>{{ alert.course.name }}</h2>
+
+                    {% if alert.absent_4_in_a_row %}
+                        <div class="alert-icon">⚠️</div>
+                        <div class="alert-message">
+                            <p><strong>Alert:</strong> You’ve missed 4 consecutive {{ alert.course.name }} classes.</p>
+                            <p>Please contact your instructor to discuss a plan to catch up.</p>
+                        </div>
+                    {% else %}
+                        <div class="alert-icon">✅</div>
+                        <div class="alert-message">
+                            <p>Good job! You are keeping up with your {{ alert.course.name }} attendance.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p>No courses or attendance data available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports - Smart Attend</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #cfe9ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+            width: 700px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            text-align: left;
+            font-weight: bold;
+        }
+        select, input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+        }
+        button {
+            background: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #007BFF;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>COURSE ATTENDANCE REPORTS</h2>
+
+        <!-- Report filter form -->
+        <form method="get" action="{% url 'reports_view' %}">
+            <label for="course">Course</label>
+            <select id="course" name="course">
+                <option value="">-- Select Course --</option>
+                {% for course in courses %}
+                    <option value="{{ course.id }}" {% if request.GET.course == course.id|stringformat:"s" %}selected{% endif %}>
+                        {{ course.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="start_date">From</label>
+            <input type="date" id="start_date" name="start_date" value="{{ request.GET.start_date }}">
+
+            <label for="end_date">To</label>
+            <input type="date" id="end_date" name="end_date" value="{{ request.GET.end_date }}">
+
+            <button type="submit">Generate Report</button>
+        </form>
+
+        <!-- Show results if data exists -->
+        {% if report_data %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Attended</th>
+                        <th>Missed</th>
+                        <th>Total Sessions</th>
+                        <th>Attendance %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in report_data %}
+                        <tr>
+                            <td>{{ record.course.name }}</td>
+                            <td>{{ record.attended }}</td>
+                            <td>{{ record.missed }}</td>
+                            <td>{{ record.total_sessions }}</td>
+                            <td>{{ record.percentage }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% elif request.GET.course %}
+            <p style="margin-top:20px; text-align:center;">No attendance records found for this course.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

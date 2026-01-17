@@ -1,0 +1,78 @@
+<!-- accounts/templates/accounts/course_detail_student.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Detail</title>
+    <style>
+        body {
+            background-color: #c7f0f4;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 327px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+            border: 2px solid #1e90ff;
+            border-radius: 8px;
+        }
+        .back-arrow {
+            margin-bottom: 10px;
+        }
+        .title {
+            text-align: center;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .status-present {
+            background-color: #28a745;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="back-arrow">
+           <a href="javascript:history.back()">&larr;</a>
+       </div>
+       <div class="title">{{ course.name }}</div>
+
+    <!-- Download CSV button -->
+      <div style="text-align:center; margin-top:10px;">
+            <a href="{% url 'download_attendance_csv' course.id %}" 
+              style="text-decoration:none; background:#1e90ff; color:white; padding:6px 12px; border-radius:5px;">Download CSV</a>
+        </div>
+
+       <table>
+            <thead>
+               <tr>
+                   <th>Date</th>
+                   <th>Time</th>
+                   <th>Status</th>
+               </tr>
+            </thead>
+            <tbody>
+                {% for record in attendance_records %}
+               <tr>
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.time }}</td>
+                    <td><span class="status-present">{{ record.status }}</span></td>
+               </tr>
+                 {% empty %}
+                 <tr>
+                    <td colspan="3">No attendance records available.</td>
+                 </tr>
+               {% endfor %}
+           </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

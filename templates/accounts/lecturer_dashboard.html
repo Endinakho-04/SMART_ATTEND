@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SMART-ATTEND Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/Lecturer.css' %}">
+</head>
+<body>
+<div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="{% url 'role_login' %}" class="home-btn">home</a>
+        <button class="sidebar-btn">SESSIONS</button>
+        <div class="dropdown">
+            <a href="{% url 'reports_view' %}" class="menu-item">REPORTS</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="header">
+            <img src="{% static 'images/SMU.png' %}" alt="Logo" class="logo">
+            <h1>SMART-ATTEND</h1>
+            <h2>Lecturer Dashboard</h2>
+            <p>Welcome, {{ user.username }}</p>
+        </div>
+
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <!-- Create Session Form -->
+        <div class="create-session">
+            <h3>Create New Session</h3>
+            <p>Schedule a new attendance session for a module</p>
+            <form method="post">
+                {% csrf_token %}
+                <label>Module:</label><br>
+                <select name="course_id" required>
+                    {% for course in courses %}
+                        <option value="{{ course.id }}">{{ course.name }}</option>
+                    {% endfor %}
+                </select><br><br>
+
+                <label>Date:</label><br>
+                <input type="date" name="date" required><br><br>
+
+                <label>Start Time:</label><br>
+                <input type="time" name="start_time" required><br><br>
+
+                <label>End Time:</label><br>
+                <input type="time" name="end_time" required><br><br>
+
+                <button class="create-btn" type="submit">Create Session</button>
+            </form>
+        </div>
+
+        <!-- Scheduled Sessions Table -->
+        <div class="scheduled-sessions">
+            <h3>Scheduled Sessions</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Module</th>
+                        <th>Date</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for session in sessions %}
+                        <tr>
+                            <td>{{ session.course.name }}</td>
+                            <td>{{ session.date }}</td>
+                            <td>{{ session.start_time }}</td>
+                            <td>{{ session.end_time }}</td>
+                            <td>
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="end_session" value="true">
+                                    <input type="hidden" name="session_id" value="{{ session.id }}">
+                                    <button type="submit" class="end-btn">END</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5">No active sessions</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

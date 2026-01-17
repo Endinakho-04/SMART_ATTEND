@@ -1,0 +1,116 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+
+  .sidebar {
+  width: 20%;
+  background-color: rgb(253, 253, 253);
+  padding: 20px;
+  box-sizing: border-box;
+  height: 100vh;        
+  position: sticky;   
+  top: 0;               
+  overflow-y: auto;   
+}
+
+
+.sidebar-btn,
+.home-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border: none;
+  color: rgb(121, 108, 108);
+  margin-bottom: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.home-btn {
+  background-color: #d8a33b;
+  color: black;
+}
+
+.dropdown .sidebar-btn {
+  background-color: #d3d5d8;
+}
+
+.main {
+  width: 80%;
+  background-color: #ccf3f9;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+.create-session {
+  background-color: white;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #000;
+  margin-bottom: 20px;
+}
+
+.create-session h3 {
+  margin-top: 0;
+  text-transform: lowercase;
+}
+
+.create-session input {
+  width: 90%;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.create-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.scheduled-sessions {
+  background-color: #bff2f7;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.scheduled-sessions table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.scheduled-sessions th,
+.scheduled-sessions td {
+  padding: 10px;
+  text-align: left;
+}
+
+.end-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 5px;
+}

@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/Student.css' %}">
+    
+</head>
+<body>
+<div class="container">
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="home-icon">
+            <img src="{% static 'images/home.png' %}" alt="Home" class="icon">
+        </div>
+        <div class="logo">
+            <img src="{% static 'images/SMU.png' %}" alt="University Logo">
+            <h1>SMART-ATTEND</h1>
+        </div>
+    </div>
+
+    <!-- Welcome Section -->
+    <div class="welcome">
+        <h2>Student Dashboard</h2>
+        <p>Welcome, {{ user.username }}</p>
+    </div>
+
+    <!-- Courses Section -->
+    <div class="courses-section">
+        <div class="courses-header">
+            <button class="course-button">COURSES</button>
+
+            <!-- ✅ Bell icon links to notifications page -->
+            <a href="{% url 'student_notifications' %}">
+                <img src="{% static 'images/notification.png' %}" 
+                     alt="Notifications" 
+                     class="bell-icon"
+                     style="width:40px; height:40px;">
+            </a>
+        </div>
+
+        <!-- ✅ Optional: show warning directly on dashboard -->
+        {% if absent_4_in_a_row %}
+            <div style="color:red; font-weight:bold; margin:10px 0;">
+                ⚠️ You have been absent for 4 consecutive sessions!
+            </div>
+        {% endif %}
+
+        <!-- Course Grid -->
+        <div class="course-list">
+            {% for course_info in courses %}
+            <div class="course-box">
+                <h3>{{ course_info.course.name|upper }}</h3>
+                <p>Your attendance 
+                    <span class="percentage">
+                        {{ course_info.percentage|default:0 }}%
+                    </span>
+                </p>
+
+                <!-- Progress Bar -->
+                <div class="progress-bar">
+                    <div class="fill" style="width: {{ course_info.percentage|default:0 }}%;"></div>
+                </div>
+
+                <!-- Attendance Stats -->
+                <div class="attendance-stats">
+                    <span>{{ course_info.attended }} attended</span>
+                    <span>{{ course_info.missed }} missed</span>
+                </div>
+
+                <!-- View Details -->
+                <a href="{% url 'course_detail' course_info.course.id %}" class="view-link">
+                    View Details
+                </a>
+
+                <!-- Sessions Table -->
+                <div class="sessions">
+                    <h4>Sessions</h4>
+                    {% if course_info.sessions %}
+                    <table class="session-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for session in course_info.sessions %}
+                            <tr>
+                                <td>{{ session.date|date:"d M Y" }}</td>
+                                <td>{{ session.time|time:"H:i" }}</td>
+                                <td>
+                                    {% if session.is_active %}
+                                        <span style="color: green;">Active</span>
+                                    {% else %}
+                                        <span style="color: red;">Closed</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                        <p>No sessions created yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+</body>
+</html>
